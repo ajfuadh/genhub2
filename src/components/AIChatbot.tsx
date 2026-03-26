@@ -67,28 +67,58 @@ export const AIChatbot: React.FC = () => {
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            className="mb-4 w-[350px] md:w-[400px] h-[500px] glass-card rounded-3xl border border-primary/20 shadow-2xl flex flex-col overflow-hidden"
+            className="mb-4 w-[350px] md:w-[400px] h-[500px] rounded-3xl flex flex-col overflow-hidden"
+            style={{
+              background: 'rgba(10, 10, 10, 0.95)',
+              border: '1px solid rgba(0, 245, 255, 0.2)',
+              boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 50px rgba(0, 245, 255, 0.1)',
+              backdropFilter: 'blur(20px)',
+            }}
           >
             {/* Header */}
-            <div className="p-4 bg-primary/10 border-b border-outline-variant/10 flex items-center justify-between">
+            <div 
+              className="p-4 flex items-center justify-between"
+              style={{ 
+                background: 'rgba(0, 245, 255, 0.05)',
+                borderBottom: '1px solid rgba(0, 245, 255, 0.1)'
+              }}
+            >
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
-                  <Bot className="w-6 h-6 text-on-primary" />
-                </div>
+                <motion.div 
+                  animate={{ rotate: [0, 5, 0] }}
+                  transition={{ duration: 4, repeat: Infinity }}
+                  className="w-10 h-10 rounded-full flex items-center justify-center"
+                  style={{
+                    background: 'linear-gradient(135deg, #00F5FF 0%, #8A2BE2 100%)',
+                    boxShadow: '0 0 20px rgba(0, 245, 255, 0.4)',
+                  }}
+                >
+                  <Bot className="w-6 h-6 text-[#0A0A0A]" />
+                </motion.div>
                 <div>
-                  <h3 className="font-bold text-sm">GenHub AI</h3>
+                  <h3 className="font-bold text-sm text-white">GenHub AI</h3>
                   <div className="flex items-center gap-1.5">
-                    <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">Online</span>
+                    <motion.div 
+                      animate={{ scale: [1, 1.3, 1], opacity: [0.5, 1, 0.5] }}
+                      transition={{ duration: 2, repeat: Infinity }}
+                      className="w-2 h-2 rounded-full bg-emerald-400"
+                      style={{ boxShadow: '0 0 8px #10b981' }}
+                    />
+                    <span className="text-[10px] uppercase tracking-widest font-bold text-[#00F5FF]/60">Online</span>
                   </div>
                 </div>
               </div>
-              <button 
+              <motion.button 
+                whileHover={{ scale: 1.1, rotate: 90 }}
                 onClick={() => setIsOpen(false)}
-                className="p-2 hover:bg-surface-container-high rounded-full transition-colors"
+                className="p-2 rounded-full transition-colors"
+                style={{ 
+                  background: 'rgba(255, 255, 255, 0.05)',
+                  border: '1px solid rgba(255, 255, 255, 0.1)'
+                }}
               >
-                <X className="w-5 h-5" />
-              </button>
+                <X className="w-5 h-5 text-white" />
+              </motion.button>
             </div>
 
             {/* Messages */}
@@ -100,19 +130,39 @@ export const AIChatbot: React.FC = () => {
                   key={msg.id}
                   className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
-                  <div className={`max-w-[80%] p-3 rounded-2xl text-sm ${
-                    msg.role === 'user' 
-                      ? 'bg-primary text-on-primary rounded-tr-none' 
-                      : 'bg-surface-container-high text-on-surface rounded-tl-none'
-                  }`}>
+                  <div 
+                    className={`max-w-[80%] p-3 rounded-2xl text-sm ${
+                      msg.role === 'user' 
+                        ? 'rounded-tr-none' 
+                        : 'rounded-tl-none'
+                    }`}
+                    style={{
+                      background: msg.role === 'user' 
+                        ? 'linear-gradient(135deg, #00F5FF 0%, #8A2BE2 100%)'
+                        : 'rgba(255, 255, 255, 0.05)',
+                      border: msg.role === 'user' 
+                        ? 'none'
+                        : '1px solid rgba(0, 245, 255, 0.1)',
+                      color: msg.role === 'user' ? '#0A0A0A' : '#ffffff',
+                      boxShadow: msg.role === 'user' 
+                        ? '0 0 20px rgba(0, 245, 255, 0.3)'
+                        : 'none',
+                    }}
+                  >
                     {msg.text}
                   </div>
                 </motion.div>
               ))}
               {isLoading && (
                 <div className="flex justify-start">
-                  <div className="bg-surface-container-high p-3 rounded-2xl rounded-tl-none">
-                    <Loader2 className="w-4 h-4 animate-spin text-primary" />
+                  <div 
+                    className="p-3 rounded-2xl rounded-tl-none"
+                    style={{
+                      background: 'rgba(255, 255, 255, 0.05)',
+                      border: '1px solid rgba(0, 245, 255, 0.1)',
+                    }}
+                  >
+                    <Loader2 className="w-4 h-4 animate-spin text-[#00F5FF]" />
                   </div>
                 </div>
               )}
@@ -120,22 +170,35 @@ export const AIChatbot: React.FC = () => {
             </div>
 
             {/* Input */}
-            <form onSubmit={handleSend} className="p-4 border-t border-outline-variant/10 bg-surface-container-low">
+            <form 
+              onSubmit={handleSend} 
+              className="p-4"
+              style={{ 
+                background: 'rgba(0, 0, 0, 0.3)',
+                borderTop: '1px solid rgba(0, 245, 255, 0.1)'
+              }}
+            >
               <div className="relative">
                 <input
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Ask a question..."
-                  className="w-full bg-surface-container-high border border-outline-variant/20 rounded-2xl px-4 py-3 pr-12 text-sm focus:border-primary outline-none transition-all"
+                  className="w-full neon-input rounded-2xl px-4 py-3 pr-12 text-sm outline-none text-white placeholder:text-white/30"
                 />
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.9 }}
                   type="submit"
                   disabled={!input.trim() || isLoading}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-primary text-on-primary rounded-xl flex items-center justify-center disabled:opacity-50 transition-all hover:brightness-110"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-xl flex items-center justify-center disabled:opacity-50 transition-all"
+                  style={{
+                    background: 'linear-gradient(135deg, #00F5FF 0%, #8A2BE2 100%)',
+                    boxShadow: '0 0 15px rgba(0, 245, 255, 0.3)',
+                  }}
                 >
-                  <Send className="w-4 h-4" />
-                </button>
+                  <Send className="w-4 h-4 text-[#0A0A0A]" />
+                </motion.button>
               </div>
             </form>
           </motion.div>
@@ -143,12 +206,16 @@ export const AIChatbot: React.FC = () => {
       </AnimatePresence>
 
       <motion.button
-        whileHover={{ scale: 1.05 }}
+        whileHover={{ scale: 1.1, rotate: 5 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setIsOpen(!isOpen)}
-        className="w-14 h-14 bg-primary text-on-primary rounded-2xl shadow-xl flex items-center justify-center hover:brightness-110 transition-all"
+        className="w-14 h-14 rounded-2xl flex items-center justify-center transition-all"
+        style={{
+          background: 'linear-gradient(135deg, #00F5FF 0%, #8A2BE2 100%)',
+          boxShadow: '0 0 30px rgba(0, 245, 255, 0.4), 0 0 60px rgba(0, 245, 255, 0.2)',
+        }}
       >
-        {isOpen ? <X className="w-6 h-6" /> : <MessageSquare className="w-6 h-6" />}
+        {isOpen ? <X className="w-6 h-6 text-[#0A0A0A]" /> : <MessageSquare className="w-6 h-6 text-[#0A0A0A]" />}
       </motion.button>
     </div>
   );

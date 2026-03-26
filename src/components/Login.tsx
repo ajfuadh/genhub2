@@ -146,23 +146,86 @@ export const Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {
 
   return (
     <div className="min-h-screen bg-surface flex items-center justify-center p-6 relative overflow-hidden">
-      {/* Background Gradients */}
+      {/* Animated Neon Background */}
       <div className="absolute top-0 left-0 w-full h-full -z-10">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/10 blur-[120px] rounded-full" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-tertiary/10 blur-[120px] rounded-full" />
+        <motion.div 
+          animate={{ 
+            scale: [1, 1.2, 1],
+            opacity: [0.15, 0.25, 0.15]
+          }}
+          transition={{ duration: 8, repeat: Infinity }}
+          className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-[#00F5FF]/20 blur-[120px] rounded-full"
+        />
+        <motion.div 
+          animate={{ 
+            scale: [1, 1.3, 1],
+            opacity: [0.15, 0.25, 0.15]
+          }}
+          transition={{ duration: 10, repeat: Infinity, delay: 2 }}
+          className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-[#FF00FF]/15 blur-[120px] rounded-full"
+        />
+        <motion.div 
+          animate={{ opacity: [0.1, 0.2, 0.1] }}
+          transition={{ duration: 6, repeat: Infinity, delay: 1 }}
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[50%] h-[50%] bg-[#8A2BE2]/15 blur-[150px] rounded-full"
+        />
+      </div>
+
+      {/* Animated Particles */}
+      <div className="particles absolute inset-0 pointer-events-none">
+        {[...Array(15)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute w-1 h-1 rounded-full"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+              background: i % 3 === 0 ? '#00F5FF' : i % 3 === 1 ? '#8A2BE2' : '#FF00FF',
+              boxShadow: `0 0 6px ${i % 3 === 0 ? '#00F5FF' : i % 3 === 1 ? '#8A2BE2' : '#FF00FF'}`,
+            }}
+            animate={{
+              y: [0, -50, 0],
+              opacity: [0.2, 0.6, 0.2],
+            }}
+            transition={{
+              duration: 6 + Math.random() * 4,
+              repeat: Infinity,
+              delay: i * 0.4,
+            }}
+          />
+        ))}
       </div>
 
       <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-md glass-card p-10 rounded-[2.5rem] border border-white/5 shadow-2xl relative"
+        initial={{ opacity: 0, y: 20, scale: 0.95 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.6 }}
+        className="w-full max-w-md p-10 rounded-[2.5rem] relative"
+        style={{
+          background: 'rgba(255, 255, 255, 0.03)',
+          border: `1px solid ${selectedRole === 'expert' ? 'rgba(138, 43, 226, 0.2)' : 'rgba(0, 245, 255, 0.2)'}`,
+          boxShadow: `0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 40px ${selectedRole === 'expert' ? 'rgba(138, 43, 226, 0.1)' : 'rgba(0, 245, 255, 0.1)'}`,
+          backdropFilter: 'blur(20px)',
+        }}
       >
         <div className="text-center mb-10">
-          <div className={`inline-flex items-center justify-center w-16 h-16 rounded-2xl ${selectedRole === 'expert' ? 'bg-secondary/10 text-secondary' : 'bg-primary/10 text-primary'} mb-6`}>
+          <motion.div 
+            initial={{ scale: 0 }}
+            animate={{ scale: 1, rotate: [0, 5, 0] }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-6"
+            style={{
+              background: selectedRole === 'expert' ? 'rgba(138, 43, 226, 0.1)' : 'rgba(0, 245, 255, 0.1)',
+              border: `1px solid ${selectedRole === 'expert' ? 'rgba(138, 43, 226, 0.3)' : 'rgba(0, 245, 255, 0.3)'}`,
+              boxShadow: `0 0 30px ${selectedRole === 'expert' ? 'rgba(138, 43, 226, 0.2)' : 'rgba(0, 245, 255, 0.2)'}`,
+              color: selectedRole === 'expert' ? '#8A2BE2' : '#00F5FF',
+            }}
+          >
             {selectedRole === 'expert' ? <ShieldCheck className="w-8 h-8" /> : <User className="w-8 h-8" />}
-          </div>
-          <h1 className="text-3xl font-bold font-headline tracking-tight mb-2">
-            {step === 'role' ? 'Welcome to GenHub.' : selectedRole === 'expert' ? 'Expert Portal.' : 'Customer Access.'}
+          </motion.div>
+          <h1 className="text-3xl font-bold font-headline tracking-tight mb-2 text-white">
+            {step === 'role' ? 'Welcome to ' : selectedRole === 'expert' ? 'Expert Portal.' : 'Customer Access.'}
+            {step === 'role' && <span className="neon-text">GenHub.</span>}
           </h1>
           <p className="text-sm text-on-surface-variant font-medium">
             {step === 'role' ? 'Choose your path to continue.' : selectedRole === 'expert' ? 'Secure login for verified professionals.' : 'Secure login for booking services.'}
@@ -178,43 +241,101 @@ export const Login: React.FC<LoginProps> = ({ onLoginSuccess }) => {
               exit={{ opacity: 0, scale: 0.95 }}
               className="space-y-4"
             >
-              <button 
+              <motion.button 
+                whileHover={{ scale: 1.02, y: -2 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => {
                   setSelectedRole('customer');
                   setStep('method');
                 }}
-                className="w-full group relative p-6 rounded-[2rem] bg-surface-container-high border border-outline-variant/10 hover:border-primary/30 hover:bg-surface-container-highest transition-all text-left"
+                className="w-full group relative p-6 rounded-[2rem] text-left transition-all duration-500"
+                style={{
+                  background: 'rgba(0, 245, 255, 0.03)',
+                  border: '1px solid rgba(0, 245, 255, 0.15)',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.border = '1px solid rgba(0, 245, 255, 0.4)';
+                  e.currentTarget.style.boxShadow = '0 0 30px rgba(0, 245, 255, 0.15), inset 0 0 20px rgba(0, 245, 255, 0.05)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.border = '1px solid rgba(0, 245, 255, 0.15)';
+                  e.currentTarget.style.boxShadow = 'none';
+                }}
               >
                 <div className="flex items-center gap-5">
-                  <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                  <motion.div 
+                    whileHover={{ rotate: 5 }}
+                    className="w-14 h-14 rounded-2xl flex items-center justify-center transition-transform"
+                    style={{
+                      background: 'rgba(0, 245, 255, 0.1)',
+                      border: '1px solid rgba(0, 245, 255, 0.2)',
+                      color: '#00F5FF',
+                      boxShadow: '0 0 20px rgba(0, 245, 255, 0.15)',
+                    }}
+                  >
                     <User className="w-7 h-7" />
-                  </div>
+                  </motion.div>
                   <div>
-                    <h3 className="font-black text-lg tracking-tight">Customer Portal</h3>
+                    <h3 className="font-black text-lg tracking-tight text-white">Customer Portal</h3>
                     <p className="text-xs text-on-surface-variant font-bold">Book verified experts for your home</p>
                   </div>
                 </div>
-                <ArrowRight className="absolute right-6 top-1/2 -translate-y-1/2 w-5 h-5 text-on-surface-variant group-hover:text-primary transition-all" />
-              </button>
+                <motion.div 
+                  className="absolute right-6 top-1/2 -translate-y-1/2"
+                  animate={{ x: [0, 5, 0] }}
+                  transition={{ duration: 1.5, repeat: Infinity }}
+                >
+                  <ArrowRight className="w-5 h-5 text-[#00F5FF]/50 group-hover:text-[#00F5FF] transition-colors" />
+                </motion.div>
+              </motion.button>
 
-              <button 
+              <motion.button 
+                whileHover={{ scale: 1.02, y: -2 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => {
                   setSelectedRole('expert');
                   setStep('expert-verification');
                 }}
-                className="w-full group relative p-6 rounded-[2rem] bg-surface-container-high border border-outline-variant/10 hover:border-primary/30 hover:bg-surface-container-highest transition-all text-left"
+                className="w-full group relative p-6 rounded-[2rem] text-left transition-all duration-500"
+                style={{
+                  background: 'rgba(138, 43, 226, 0.03)',
+                  border: '1px solid rgba(138, 43, 226, 0.15)',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.border = '1px solid rgba(138, 43, 226, 0.4)';
+                  e.currentTarget.style.boxShadow = '0 0 30px rgba(138, 43, 226, 0.15), inset 0 0 20px rgba(138, 43, 226, 0.05)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.border = '1px solid rgba(138, 43, 226, 0.15)';
+                  e.currentTarget.style.boxShadow = 'none';
+                }}
               >
                 <div className="flex items-center gap-5">
-                  <div className="w-14 h-14 rounded-2xl bg-secondary/10 flex items-center justify-center text-secondary group-hover:scale-110 transition-transform">
+                  <motion.div 
+                    whileHover={{ rotate: 5 }}
+                    className="w-14 h-14 rounded-2xl flex items-center justify-center transition-transform"
+                    style={{
+                      background: 'rgba(138, 43, 226, 0.1)',
+                      border: '1px solid rgba(138, 43, 226, 0.2)',
+                      color: '#8A2BE2',
+                      boxShadow: '0 0 20px rgba(138, 43, 226, 0.15)',
+                    }}
+                  >
                     <ShieldCheck className="w-7 h-7" />
-                  </div>
+                  </motion.div>
                   <div>
-                    <h3 className="font-black text-lg tracking-tight">Expert Portal</h3>
+                    <h3 className="font-black text-lg tracking-tight text-white">Expert Portal</h3>
                     <p className="text-xs text-on-surface-variant font-bold">Manage your jobs, earnings, and profile</p>
                   </div>
                 </div>
-                <ArrowRight className="absolute right-6 top-1/2 -translate-y-1/2 w-5 h-5 text-on-surface-variant group-hover:text-secondary transition-all" />
-              </button>
+                <motion.div 
+                  className="absolute right-6 top-1/2 -translate-y-1/2"
+                  animate={{ x: [0, 5, 0] }}
+                  transition={{ duration: 1.5, repeat: Infinity, delay: 0.5 }}
+                >
+                  <ArrowRight className="w-5 h-5 text-[#8A2BE2]/50 group-hover:text-[#8A2BE2] transition-colors" />
+                </motion.div>
+              </motion.button>
             </motion.div>
           )}
 
